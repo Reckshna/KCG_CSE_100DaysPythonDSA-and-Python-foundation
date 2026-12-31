@@ -1,0 +1,72 @@
+[
+  {
+    "day": 1,
+    "title": "Foundations and the first connection",
+    "notebook": "notebooks/Day_01_Foundations_and_the_first_connection.ipynb",
+    "query_start": "Q001",
+    "query_end": "Q015"
+  },
+  {
+    "day": 2,
+    "title": "Conditions, loops, filtering, and NULL",
+    "notebook": "notebooks/Day_02_Conditions_loops_filtering_and_NULL.ipynb",
+    "query_start": "Q016",
+    "query_end": "Q030"
+  },
+  {
+    "day": 3,
+    "title": "Collections, functions, and SQL expressions",
+    "notebook": "notebooks/Day_03_Collections_functions_and_SQL_expressions.ipynb",
+    "query_start": "Q031",
+    "query_end": "Q045"
+  },
+  {
+    "day": 4,
+    "title": "Grouping, modules, and exceptions",
+    "notebook": "notebooks/Day_04_Grouping_modules_and_exceptions.ipynb",
+    "query_start": "Q046",
+    "query_end": "Q060"
+  },
+  {
+    "day": 5,
+    "title": "Relationships, joins, and row transformations",
+    "notebook": "notebooks/Day_05_Relationships_joins_and_row_transformations.ipynb",
+    "query_start": "Q061",
+    "query_end": "Q075"
+  },
+  {
+    "day": 6,
+    "title": "Subqueries, files, and CSV reports",
+    "notebook": "notebooks/Day_06_Subqueries_files_and_CSV_reports.ipynb",
+    "query_start": "Q076",
+    "query_end": "Q090"
+  },
+  {
+    "day": 7,
+    "title": "CTEs, window functions, and reusable classes",
+    "notebook": "notebooks/Day_07_CTEs_window_functions_and_reusable_classes.ipynb",
+    "query_start": "Q091",
+    "query_end": "Q105"
+  },
+  {
+    "day": 8,
+    "title": "Transactions, writes, and assessment analytics",
+    "notebook": "notebooks/Day_08_Transactions_writes_and_assessment_analytics.ipynb",
+    "query_start": "Q106",
+    "query_end": "Q120"
+  },
+  {
+    "day": 9,
+    "title": "Indexes, execution plans, and batch processing",
+    "notebook": "notebooks/Day_09_Indexes_execution_plans_and_batch_processing.ipynb",
+    "query_start": "Q121",
+    "query_end": "Q135"
+  },
+  {
+    "day": 10,
+    "title": "Capstone: training reports with Python and MySQL",
+    "notebook": "notebooks/Day_10_Capstone.ipynb",
+    "query_start": "Q136",
+    "query_end": "Q150"
+  }
+]

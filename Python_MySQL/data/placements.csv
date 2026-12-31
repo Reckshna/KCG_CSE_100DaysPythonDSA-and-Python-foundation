@@ -1,0 +1,17 @@
+placement_id,student_id,company_id,offered_on,package_lpa,offer_status
+1,1,1,2026-10-03,5.5,accepted
+2,2,2,2026-10-05,7.0,accepted
+3,3,3,2026-10-07,8.5,accepted
+4,4,4,2026-10-09,10.0,pending
+5,5,5,2026-10-11,4.0,declined
+6,6,1,2026-10-13,5.5,accepted
+7,7,2,2026-10-15,7.0,accepted
+8,8,3,2026-10-17,8.5,pending
+9,9,4,2026-10-19,10.0,accepted
+10,10,5,2026-10-21,4.0,declined
+11,11,1,2026-10-23,5.5,accepted
+12,12,2,2026-10-25,7.0,pending
+13,13,3,2026-10-27,8.5,accepted
+14,14,4,2026-10-29,10.0,accepted
+15,15,5,2026-10-31,4.0,declined
+16,16,1,2026-11-02,5.5,pending

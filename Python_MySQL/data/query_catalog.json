@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "Q001",
+    "day": 1,
+    "title": "Check the server and selected database",
+    "sql": "SELECT VERSION() AS mysql_version, DATABASE() AS current_database;",
+    "note": "A client connects to a running server. The database selected on that connection scopes unqualified table names."
+  },
+  {
+    "id": "Q002",
+    "day": 1,
+    "title": "Read every student column",
+    "sql": "SELECT * FROM students ORDER BY student_id;",
+    "note": "The explicit ORDER BY gives stable classroom output. Prefer named columns in application contracts."
+  },
+  {
+    "id": "Q003",
+    "day": 1,
+    "title": "Project names and cities",
+    "sql": "SELECT student_name,city FROM students ORDER BY student_id;",
+    "note": "Projection chooses columns. Selecting two columns does not remove any rows."
+  },
+  {
+    "id": "Q004",
+    "day": 1,
+    "title": "Rename output columns",
+    "sql": "SELECT student_id AS roll_number,student_name AS learner FROM students ORDER BY student_id;",
+    "note": "An alias labels the result without changing the stored schema."
+  },
+  {
+    "id": "Q005",
+    "day": 1,
+    "title": "Count students",
+    "sql": "SELECT COUNT(*) AS students FROM students;",
+    "note": "An aggregate without GROUP BY returns one summary row."
+  },
+  {
+    "id": "Q006",
+    "day": 1,
+    "title": "List distinct cities",
+    "sql": "SELECT DISTINCT city FROM students ORDER BY city;",
+    "note": "DISTINCT applies to the entire selected row. It does not count occurrences."
+  },
+  {
+    "id": "Q007",
+    "day": 1,
+    "title": "Sort by name",
+    "sql": "SELECT student_id,student_name FROM students ORDER BY student_name,student_id;",
+    "note": "A second ordering key makes ties deterministic."
+  },
+  {
+    "id": "Q008",
+    "day": 1,
+    "title": "Read the highest CGPAs",
+    "sql": "SELECT student_id,student_name,cgpa FROM students ORDER BY cgpa DESC,student_id LIMIT 5;",
+    "note": "LIMIT follows sorting. A unique tiebreaker defines which tied records appear."
+  },
+  {
+    "id": "Q009",
+    "day": 1,
+    "title": "Calculate an annualised course estimate",
+    "sql": "SELECT course_name,fee,fee*2 AS two_batch_fee FROM courses ORDER BY course_id;",
+    "note": "This is an illustrative arithmetic projection, not collected revenue."
+  },
+  {
+    "id": "Q010",
+    "day": 1,
+    "title": "Read departments",
+    "sql": "SELECT department_id,department_name FROM departments ORDER BY department_id;",
+    "note": "A small lookup table supplies the meaning of department identifiers."
+  },
+  {
+    "id": "Q011",
+    "day": 1,
+    "title": "Read course durations",
+    "sql": "SELECT course_name,duration_hours FROM courses ORDER BY duration_hours,course_id;",
+    "note": "Column values have units. Duration here is teaching hours."
+  },
+  {
+    "id": "Q012",
+    "day": 1,
+    "title": "Read company locations",
+    "sql": "SELECT company_name,city FROM companies ORDER BY company_id;",
+    "note": "A company city is a separate attribute from a student city."
+  },
+  {
+    "id": "Q013",
+    "day": 1,
+    "title": "Read enrollment statuses",
+    "sql": "SELECT DISTINCT status FROM enrollments ORDER BY status;",
+    "note": "A stored category is data, while its permitted values belong to the schema contract."
+  },
+  {
+    "id": "Q014",
+    "day": 1,
+    "title": "Paginate a stable list",
+    "sql": "SELECT student_id,student_name FROM students ORDER BY student_id LIMIT 5 OFFSET 5;",
+    "note": "OFFSET skips rows after ordering. Large offsets may become expensive."
+  },
+  {
+    "id": "Q015",
+    "day": 1,
+    "title": "Read offer states",
+    "sql": "SELECT DISTINCT offer_status FROM placements ORDER BY offer_status;",
+    "note": "An offered placement is not automatically an accepted placement."
+  },
+  {
+    "id": "Q016",
+    "day": 2,
+    "title": "Find Chennai students",
+    "sql": "SELECT student_id,student_name FROM students WHERE city='Chennai' ORDER BY student_id;",
+    "note": "WHERE chooses rows before any aggregation."
+  },
+  {
+    "id": "Q017",
+    "day": 2,
+    "title": "Filter on a minimum CGPA",
+    "sql": "SELECT student_id,student_name,cgpa FROM students WHERE cgpa>=8 ORDER BY student_id;",
+    "note": "Comparison uses the numeric DECIMAL column."
+  },
+  {
+    "id": "Q018",
+    "day": 2,
+    "title": "Combine conditions",
+    "sql": "SELECT student_id,student_name FROM students WHERE city='Chennai' AND active=1 ORDER BY student_id;",
+    "note": "AND requires both conditions to be true."
+  },
+  {
+    "id": "Q019",
+    "day": 2,
+    "title": "Match either of two cities",
+    "sql": "SELECT student_id,student_name,city FROM students WHERE city IN ('Chennai','Madurai') ORDER BY student_id;",
+    "note": "IN expresses membership without repeating the left expression."
+  },
+  {
+    "id": "Q020",
+    "day": 2,
+    "title": "Use an inclusive range",
+    "sql": "SELECT student_id,cgpa FROM students WHERE cgpa BETWEEN 7 AND 8 ORDER BY student_id;",
+    "note": "BETWEEN includes both endpoints."
+  },
+  {
+    "id": "Q021",
+    "day": 2,
+    "title": "Find names beginning with S",
+    "sql": "SELECT student_id,student_name FROM students WHERE student_name LIKE 'S%' ORDER BY student_id;",
+    "note": "The selected collation affects case sensitivity of text matching."
+  },
+  {
+    "id": "Q022",
+    "day": 2,
+    "title": "Find names containing an",
+    "sql": "SELECT student_id,student_name FROM students WHERE student_name LIKE '%an%' ORDER BY student_id;",
+    "note": "A leading wildcard usually prevents a simple prefix index range."
+  },
+  {
+    "id": "Q023",
+    "day": 2,
+    "title": "Find missing phone values",
+    "sql": "SELECT student_id,student_name FROM students WHERE phone IS NULL ORDER BY student_id;",
+    "note": "NULL means absent or unknown. Use IS NULL, not = NULL."
+  },
+  {
+    "id": "Q024",
+    "day": 2,
+    "title": "Find present phone values",
+    "sql": "SELECT student_id,phone FROM students WHERE phone IS NOT NULL ORDER BY student_id;",
+    "note": "An empty string would still be a present value; it differs from NULL."
+  },
+  {
+    "id": "Q025",
+    "day": 2,
+    "title": "Exclude one city",
+    "sql": "SELECT student_id,city FROM students WHERE city<>'Chennai' ORDER BY student_id;",
+    "note": "The city column is NOT NULL here. NULL would not pass an ordinary inequality."
+  },
+  {
+    "id": "Q026",
+    "day": 2,
+    "title": "Filter dates with a half-open interval",
+    "sql": "SELECT student_id,joined_on FROM students WHERE joined_on>='2026-02-01' AND joined_on<'2026-03-01' ORDER BY joined_on,student_id;",
+    "note": "Half-open intervals work naturally for both DATE and later DATETIME schemas."
+  },
+  {
+    "id": "Q027",
+    "day": 2,
+    "title": "Preserve Boolean grouping",
+    "sql": "SELECT student_id,city,cgpa FROM students WHERE (city='Chennai' OR city='Salem') AND cgpa>=8 ORDER BY student_id;",
+    "note": "Parentheses make the intended relationship explicit."
+  },
+  {
+    "id": "Q028",
+    "day": 2,
+    "title": "Find unmarked assessment attempts",
+    "sql": "SELECT assessment_id,student_id,course_id FROM assessments WHERE score IS NULL ORDER BY assessment_id;",
+    "note": "A missing score must not silently become a real zero in every report."
+  },
+  {
+    "id": "Q029",
+    "day": 2,
+    "title": "Read only successful receipts",
+    "sql": "SELECT payment_id,student_id,amount FROM payments WHERE payment_status='success' ORDER BY payment_id;",
+    "note": "Collected cash includes successful receipts, not failed or pending payments."
+  },
+  {
+    "id": "Q030",
+    "day": 2,
+    "title": "Show MySQL NULL-safe equality",
+    "sql": "SELECT NULL=NULL AS ordinary_equality,NULL<=>NULL AS null_safe_equality;",
+    "note": "Ordinary equality returns NULL for unknown operands. The MySQL <=> operator can compare NULL safely."
+  },
+  {
+    "id": "Q031",
+    "day": 3,
+    "title": "Build a display label",
+    "sql": "SELECT student_id,CONCAT(student_name,' (',city,')') AS label FROM students ORDER BY student_id;",
+    "note": "CONCAT creates a derived label. It does not store a new column."
+  },
+  {
+    "id": "Q032",
+    "day": 3,
+    "title": "Normalise display case",
+    "sql": "SELECT student_id,UPPER(student_name) AS upper_name,LOWER(email) AS lower_email FROM students ORDER BY student_id;",
+    "note": "Case conversion is useful for display, but identity rules should use a deliberate collation or normalisation policy."
+  },
+  {
+    "id": "Q033",
+    "day": 3,
+    "title": "Measure character length",
+    "sql": "SELECT student_id,CHAR_LENGTH(student_name) AS name_characters FROM students ORDER BY student_id;",
+    "note": "CHAR_LENGTH counts characters, while LENGTH counts bytes."
+  },
+  {
+    "id": "Q034",
+    "day": 3,
+    "title": "Extract the email domain",
+    "sql": "SELECT student_id,SUBSTRING_INDEX(email,'@',-1) AS email_domain FROM students ORDER BY student_id;",
+    "note": "The data uses example.invalid addresses and contains no real contact details."
+  },
+  {
+    "id": "Q035",
+    "day": 3,
+    "title": "Trim an incoming value",
+    "sql": "SELECT TRIM('  Python  ') AS cleaned_value;",
+    "note": "TRIM removes surrounding spaces. Cleaning data should follow a defined input contract."
+  },
+  {
+    "id": "Q036",
+    "day": 3,
+    "title": "Replace a label fragment",
+    "sql": "SELECT course_id,REPLACE(course_name,'Introduction','Intro') AS short_name FROM courses ORDER BY course_id;",
+    "note": "Replacement produces result text without mutating the course record."
+  },
+  {
+    "id": "Q037",
+    "day": 3,
+    "title": "Round an adjusted fee",
+    "sql": "SELECT course_id,ROUND(fee*1.18,2) AS illustrative_total FROM courses ORDER BY course_id;",
+    "note": "The factor is a classroom arithmetic assumption, not tax advice or an asserted applicable rate."
+  },
+  {
+    "id": "Q038",
+    "day": 3,
+    "title": "Extract date components",
+    "sql": "SELECT student_id,YEAR(joined_on) AS joined_year,MONTH(joined_on) AS joined_month FROM students ORDER BY student_id;",
+    "note": "Date functions operate on DATE values rather than parsing display strings manually."
+  },
+  {
+    "id": "Q039",
+    "day": 3,
+    "title": "Format a date",
+    "sql": "SELECT student_id,DATE_FORMAT(joined_on,'%d-%m-%Y') AS joined_label FROM students ORDER BY student_id;",
+    "note": "Display formatting returns text. Keep dates as dates for comparisons."
+  },
+  {
+    "id": "Q040",
+    "day": 3,
+    "title": "Compute elapsed days at a fixed date",
+    "sql": "SELECT student_id,DATEDIFF('2026-12-22',joined_on) AS days_since_joining FROM students ORDER BY student_id;",
+    "note": "A fixed reference date keeps the sample result reproducible."
+  },
+  {
+    "id": "Q041",
+    "day": 3,
+    "title": "Find an expected completion date",
+    "sql": "SELECT enrollment_id,DATE_ADD(enrolled_on,INTERVAL 30 DAY) AS illustrative_due_date FROM enrollments ORDER BY enrollment_id;",
+    "note": "Thirty calendar days is a teaching assumption, not a stored course schedule."
+  },
+  {
+    "id": "Q042",
+    "day": 3,
+    "title": "Label missing phone values",
+    "sql": "SELECT student_id,COALESCE(phone,'Not provided') AS phone_label FROM students ORDER BY student_id;",
+    "note": "COALESCE supplies a display fallback. It does not repair the underlying missing value."
+  },
+  {
+    "id": "Q043",
+    "day": 3,
+    "title": "Create a CGPA category",
+    "sql": "SELECT student_id,cgpa,CASE WHEN cgpa>=8 THEN 'High' WHEN cgpa>=7 THEN 'Developing' ELSE 'Needs support' END AS band FROM students ORDER BY student_id;",
+    "note": "CASE branches stop at the first matching condition. These bands are classroom examples."
+  },
+  {
+    "id": "Q044",
+    "day": 3,
+    "title": "Avoid division by zero",
+    "sql": "SELECT 10/NULLIF(0,0) AS protected_ratio;",
+    "note": "NULLIF changes a zero denominator to NULL. A report should explain why a ratio is unavailable."
+  },
+  {
+    "id": "Q045",
+    "day": 3,
+    "title": "Extract a value from JSON",
+    "sql": "SELECT JSON_UNQUOTE(JSON_EXTRACT('{\"topic\":\"MySQL\",\"day\":3}','$.topic')) AS topic;",
+    "note": "JSON functions are MySQL features. A JSON document does not replace relational keys and constraints."
+  },
+  {
+    "id": "Q046",
+    "day": 4,
+    "title": "Count students by city",
+    "sql": "SELECT city,COUNT(*) AS students FROM students GROUP BY city ORDER BY city;",
+    "note": "The result grain is now one row per city."
+  },
+  {
+    "id": "Q047",
+    "day": 4,
+    "title": "Count students by department",
+    "sql": "SELECT department_id,COUNT(*) AS students FROM students GROUP BY department_id ORDER BY department_id;",
+    "note": "Grouping by an identifier avoids grouping unrelated same-named entities."
+  },
+  {
+    "id": "Q048",
+    "day": 4,
+    "title": "Average CGPA by department",
+    "sql": "SELECT department_id,ROUND(AVG(cgpa),2) AS average_cgpa FROM students GROUP BY department_id ORDER BY department_id;",
+    "note": "AVG summarises numeric values; rounding is for presentation."
+  },
+  {
+    "id": "Q049",
+    "day": 4,
+    "title": "Compare total and present counts",
+    "sql": "SELECT COUNT(*) AS rows_total,COUNT(phone) AS present_phones,COUNT(*)-COUNT(phone) AS missing_phones FROM students;",
+    "note": "COUNT(column) ignores NULL while COUNT(*) counts rows."
+  },
+  {
+    "id": "Q050",
+    "day": 4,
+    "title": "Summarise all marked attempts",
+    "sql": "SELECT MIN(score) AS lowest,MAX(score) AS highest,ROUND(AVG(score),2) AS average FROM assessments;",
+    "note": "Aggregates ignore NULL scores. These are attempts, not one final mark per student."
+  },
+  {
+    "id": "Q051",
+    "day": 4,
+    "title": "Collect successful amounts",
+    "sql": "SELECT SUM(amount) AS collected FROM payments WHERE payment_status='success';",
+    "note": "Filter receipt status before aggregation."
+  },
+  {
+    "id": "Q052",
+    "day": 4,
+    "title": "Separate payment states",
+    "sql": "SELECT payment_status,COUNT(*) AS payments,SUM(amount) AS amount FROM payments GROUP BY payment_status ORDER BY payment_status;",
+    "note": "A grouped amount by state should not be labelled total collected cash."
+  },
+  {
+    "id": "Q053",
+    "day": 4,
+    "title": "Filter groups with HAVING",
+    "sql": "SELECT department_id,COUNT(*) AS students FROM students GROUP BY department_id HAVING COUNT(*)>=10 ORDER BY department_id;",
+    "note": "HAVING tests grouped results. WHERE filters source rows."
+  },
+  {
+    "id": "Q054",
+    "day": 4,
+    "title": "Count qualifying students conditionally",
+    "sql": "SELECT department_id,SUM(CASE WHEN cgpa>=8 THEN 1 ELSE 0 END) AS cgpa_at_least_8 FROM students GROUP BY department_id ORDER BY department_id;",
+    "note": "Conditional aggregation retains groups even when their qualifying count is zero."
+  },
+  {
+    "id": "Q055",
+    "day": 4,
+    "title": "Count unique assessed students",
+    "sql": "SELECT course_id,COUNT(DISTINCT student_id) AS assessed_students FROM assessments GROUP BY course_id ORDER BY course_id;",
+    "note": "Two attempts must not count the same learner twice."
+  },
+  {
+    "id": "Q056",
+    "day": 4,
+    "title": "Find each students course count",
+    "sql": "SELECT student_id,COUNT(*) AS enrollments FROM enrollments GROUP BY student_id ORDER BY student_id;",
+    "note": "The source table has one row per student-course enrollment."
+  },
+  {
+    "id": "Q057",
+    "day": 4,
+    "title": "Summarise enrollment states per course",
+    "sql": "SELECT course_id,status,COUNT(*) AS enrollments FROM enrollments GROUP BY course_id,status ORDER BY course_id,status;",
+    "note": "Every selected nonaggregate grouping attribute belongs to the GROUP BY."
+  },
+  {
+    "id": "Q058",
+    "day": 4,
+    "title": "Build monthly cash totals",
+    "sql": "SELECT DATE_FORMAT(paid_on,'%Y-%m') AS month,SUM(amount) AS collected FROM payments WHERE payment_status='success' GROUP BY DATE_FORMAT(paid_on,'%Y-%m') ORDER BY month;",
+    "note": "Group by both year and month to avoid merging different years."
+  },
+  {
+    "id": "Q059",
+    "day": 4,
+    "title": "Build a score histogram",
+    "sql": "SELECT CASE WHEN score>=80 THEN '80-100' WHEN score>=60 THEN '60-79' ELSE 'Below 60' END AS band,COUNT(*) AS attempts FROM assessments WHERE score IS NOT NULL GROUP BY band ORDER BY band;",
+    "note": "Exclude missing scores explicitly so ELSE does not classify them as low marks."
+  },
+  {
+    "id": "Q060",
+    "day": 4,
+    "title": "Find repeated assessment opportunities",
+    "sql": "SELECT student_id,course_id,COUNT(*) AS attempts FROM assessments GROUP BY student_id,course_id HAVING COUNT(*)>1 ORDER BY student_id,course_id;",
+    "note": "Several attempts are allowed; the unique key includes attempt_no."
+  },
+  {
+    "id": "Q061",
+    "day": 5,
+    "title": "Attach department names",
+    "sql": "SELECT s.student_id,s.student_name,d.department_name FROM students s JOIN departments d ON d.department_id=s.department_id ORDER BY s.student_id;",
+    "note": "Join a many-row student table to a one-row-per-department lookup."
+  },
+  {
+    "id": "Q062",
+    "day": 5,
+    "title": "Show named enrollments",
+    "sql": "SELECT e.enrollment_id,s.student_name,c.course_name,e.status FROM enrollments e JOIN students s ON s.student_id=e.student_id JOIN courses c ON c.course_id=e.course_id ORDER BY e.enrollment_id;",
+    "note": "The output grain stays one row per enrollment."
+  },
+  {
+    "id": "Q063",
+    "day": 5,
+    "title": "Preserve students with no enrollments",
+    "sql": "SELECT s.student_id,COUNT(e.enrollment_id) AS courses FROM students s LEFT JOIN enrollments e ON e.student_id=s.student_id GROUP BY s.student_id ORDER BY s.student_id;",
+    "note": "Count the child key rather than COUNT(*) on a left join."
+  },
+  {
+    "id": "Q064",
+    "day": 5,
+    "title": "Find students without enrollments",
+    "sql": "SELECT s.student_id,s.student_name FROM students s LEFT JOIN enrollments e ON e.student_id=s.student_id WHERE e.enrollment_id IS NULL ORDER BY s.student_id;",
+    "note": "The NULL child key identifies an unmatched parent."
+  },
+  {
+    "id": "Q065",
+    "day": 5,
+    "title": "Keep empty departments",
+    "sql": "SELECT d.department_name,COUNT(s.student_id) AS students FROM departments d LEFT JOIN students s ON s.department_id=d.department_id GROUP BY d.department_id,d.department_name ORDER BY d.department_id;",
+    "note": "A department with no students remains with count zero."
+  },
+  {
+    "id": "Q066",
+    "day": 5,
+    "title": "Keep courses without enrollments",
+    "sql": "SELECT c.course_name,COUNT(e.enrollment_id) AS enrollments FROM courses c LEFT JOIN enrollments e ON e.course_id=c.course_id GROUP BY c.course_id,c.course_name ORDER BY c.course_id;",
+    "note": "Start with the entity whose zero-result rows must survive."
+  },
+  {
+    "id": "Q067",
+    "day": 5,
+    "title": "Attach names to successful receipts",
+    "sql": "SELECT p.payment_id,s.student_name,p.amount FROM payments p JOIN students s ON s.student_id=p.student_id WHERE p.payment_status='success' ORDER BY p.payment_id;",
+    "note": "The row count remains the number of successful payment records."
+  },
+  {
+    "id": "Q068",
+    "day": 5,
+    "title": "Read named offers",
+    "sql": "SELECT p.placement_id,s.student_name,c.company_name,p.package_lpa,p.offer_status FROM placements p JOIN students s ON s.student_id=p.student_id JOIN companies c ON c.company_id=p.company_id ORDER BY p.placement_id;",
+    "note": "An offer fact joins to student and company dimensions."
+  },
+  {
+    "id": "Q069",
+    "day": 5,
+    "title": "Count offers including companies with zero",
+    "sql": "SELECT c.company_name,COUNT(p.placement_id) AS offers FROM companies c LEFT JOIN placements p ON p.company_id=c.company_id GROUP BY c.company_id,c.company_name ORDER BY c.company_id;",
+    "note": "An unmatched company must not acquire a phantom offer count."
+  },
+  {
+    "id": "Q070",
+    "day": 5,
+    "title": "Filter matching children in ON",
+    "sql": "SELECT s.student_id,COUNT(e.enrollment_id) AS completed FROM students s LEFT JOIN enrollments e ON e.student_id=s.student_id AND e.status='completed' GROUP BY s.student_id ORDER BY s.student_id;",
+    "note": "Placing the child filter in ON retains students with zero completed courses."
+  },
+  {
+    "id": "Q071",
+    "day": 5,
+    "title": "Count marked attempts per course",
+    "sql": "SELECT c.course_name,COUNT(a.score) AS marked_attempts FROM courses c LEFT JOIN assessments a ON a.course_id=c.course_id GROUP BY c.course_id,c.course_name ORDER BY c.course_id;",
+    "note": "COUNT(score) excludes missing marks and preserves courses with zero marked attempts."
+  },
+  {
+    "id": "Q072",
+    "day": 5,
+    "title": "Count distinct students with accepted offers",
+    "sql": "SELECT d.department_name,COUNT(DISTINCT p.student_id) AS placed_students FROM departments d LEFT JOIN students s ON s.department_id=d.department_id LEFT JOIN placements p ON p.student_id=s.student_id AND p.offer_status='accepted' GROUP BY d.department_id,d.department_name ORDER BY d.department_id;",
+    "note": "Distinct student counts remain correct if multiple accepted offers are introduced later."
+  },
+  {
+    "id": "Q073",
+    "day": 5,
+    "title": "Pair students in the same city",
+    "sql": "SELECT a.student_id AS first_id,b.student_id AS second_id,a.city FROM students a JOIN students b ON a.city=b.city AND a.student_id<b.student_id ORDER BY first_id,second_id;",
+    "note": "The strict ID ordering avoids self-pairs and reversed duplicate pairs."
+  },
+  {
+    "id": "Q074",
+    "day": 5,
+    "title": "Create a small cross join",
+    "sql": "SELECT d.department_name,c.course_name FROM departments d CROSS JOIN courses c ORDER BY d.department_id,c.course_id;",
+    "note": "A cross join deliberately produces every combination, here 5*6 rows."
+  },
+  {
+    "id": "Q075",
+    "day": 5,
+    "title": "Read accepted local-company offers",
+    "sql": "SELECT s.student_id,s.student_name,c.company_name FROM placements p JOIN students s ON s.student_id=p.student_id JOIN companies c ON c.company_id=p.company_id WHERE p.offer_status='accepted' AND c.city='Chennai' ORDER BY s.student_id,c.company_id;",
+    "note": "The company-city condition refers to the company alias, not the student city."
+  },
+  {
+    "id": "Q076",
+    "day": 6,
+    "title": "Find above-average CGPA",
+    "sql": "SELECT student_id,student_name,cgpa FROM students WHERE cgpa>(SELECT AVG(cgpa) FROM students) ORDER BY student_id;",
+    "note": "The scalar subquery produces a single threshold."
+  },
+  {
+    "id": "Q077",
+    "day": 6,
+    "title": "Find enrollment existence",
+    "sql": "SELECT s.student_id,s.student_name FROM students s WHERE EXISTS(SELECT 1 FROM enrollments e WHERE e.student_id=s.student_id) ORDER BY s.student_id;",
+    "note": "EXISTS answers a Boolean question without multiplying parent rows."
+  },
+  {
+    "id": "Q078",
+    "day": 6,
+    "title": "Find missing successful receipts",
+    "sql": "SELECT s.student_id FROM students s WHERE NOT EXISTS(SELECT 1 FROM payments p WHERE p.student_id=s.student_id AND p.payment_status='success') ORDER BY s.student_id;",
+    "note": "NOT EXISTS avoids the NULL sensitivity of NOT IN with nullable subquery outputs."
+  },
+  {
+    "id": "Q079",
+    "day": 6,
+    "title": "Find above-department-average students",
+    "sql": "SELECT s.student_id,s.department_id,s.cgpa FROM students s WHERE s.cgpa>(SELECT AVG(t.cgpa) FROM students t WHERE t.department_id=s.department_id) ORDER BY s.student_id;",
+    "note": "The correlated threshold changes with the outer row department."
+  },
+  {
+    "id": "Q080",
+    "day": 6,
+    "title": "Find courses attended by one learner",
+    "sql": "SELECT course_id,course_name FROM courses WHERE course_id IN (SELECT course_id FROM enrollments WHERE student_id=1) ORDER BY course_id;",
+    "note": "IN uses a one-column collection supplied by the subquery."
+  },
+  {
+    "id": "Q081",
+    "day": 6,
+    "title": "Find highest-scoring attempts",
+    "sql": "SELECT assessment_id,score FROM assessments WHERE score=(SELECT MAX(score) FROM assessments) ORDER BY assessment_id;",
+    "note": "Equality to MAX returns every tie, rather than an arbitrary single row."
+  },
+  {
+    "id": "Q082",
+    "day": 6,
+    "title": "Find students without an offer",
+    "sql": "SELECT s.student_id FROM students s WHERE NOT EXISTS(SELECT 1 FROM placements p WHERE p.student_id=s.student_id) ORDER BY s.student_id;",
+    "note": "Absence of any offer differs from absence of an accepted offer."
+  },
+  {
+    "id": "Q083",
+    "day": 6,
+    "title": "Find unused courses",
+    "sql": "SELECT c.course_id,c.course_name FROM courses c WHERE NOT EXISTS(SELECT 1 FROM enrollments e WHERE e.course_id=c.course_id) ORDER BY c.course_id;",
+    "note": "An anti-existence query returns parent entities with no child fact."
+  },
+  {
+    "id": "Q084",
+    "day": 6,
+    "title": "Aggregate a derived payment table",
+    "sql": "SELECT AVG(t.total_paid) AS average_paying_student_total FROM (SELECT student_id,SUM(amount) AS total_paid FROM payments WHERE payment_status='success' GROUP BY student_id) t;",
+    "note": "The denominator here is students with successful payments, not all 40 students."
+  },
+  {
+    "id": "Q085",
+    "day": 6,
+    "title": "Find the second distinct CGPA",
+    "sql": "SELECT MAX(cgpa) AS second_distinct_cgpa FROM students WHERE cgpa<(SELECT MAX(cgpa) FROM students);",
+    "note": "A distinct rank differs from the second row after sorting."
+  },
+  {
+    "id": "Q086",
+    "day": 6,
+    "title": "Pick the latest assessment attempt",
+    "sql": "SELECT a.assessment_id,a.student_id,a.course_id,a.attempt_no,a.score FROM assessments a WHERE a.attempt_no=(SELECT MAX(b.attempt_no) FROM assessments b WHERE b.student_id=a.student_id AND b.course_id=a.course_id) ORDER BY a.student_id,a.course_id;",
+    "note": "The unique key makes the latest attempt number unambiguous within each student-course pair."
+  },
+  {
+    "id": "Q087",
+    "day": 6,
+    "title": "Calculate each students successful cash",
+    "sql": "SELECT s.student_id,COALESCE((SELECT SUM(p.amount) FROM payments p WHERE p.student_id=s.student_id AND p.payment_status='success'),0) AS total_paid FROM students s ORDER BY s.student_id;",
+    "note": "COALESCE makes the absence of qualifying receipts display as zero."
+  },
+  {
+    "id": "Q088",
+    "day": 6,
+    "title": "Compare course price with average price",
+    "sql": "SELECT course_id,course_name,fee FROM courses WHERE fee>(SELECT AVG(fee) FROM courses) ORDER BY course_id;",
+    "note": "This threshold describes catalogue fees, not a student bill."
+  },
+  {
+    "id": "Q089",
+    "day": 6,
+    "title": "Require all three enrollment conditions",
+    "sql": "SELECT s.student_id FROM students s WHERE EXISTS(SELECT 1 FROM enrollments e WHERE e.student_id=s.student_id AND e.course_id=1) AND EXISTS(SELECT 1 FROM enrollments e WHERE e.student_id=s.student_id AND e.course_id=2) AND s.active=1 ORDER BY s.student_id;",
+    "note": "Independent EXISTS checks express requirements without cross-multiplying matching rows."
+  },
+  {
+    "id": "Q090",
+    "day": 6,
+    "title": "Find companies without accepted offers",
+    "sql": "SELECT c.company_id,c.company_name FROM companies c WHERE NOT EXISTS(SELECT 1 FROM placements p WHERE p.company_id=c.company_id AND p.offer_status='accepted') ORDER BY c.company_id;",
+    "note": "A company can have offer rows yet no accepted offers."
+  },
+  {
+    "id": "Q091",
+    "day": 7,
+    "title": "Name a filtered dataset",
+    "sql": "WITH eligible AS (SELECT student_id,student_name,cgpa FROM students WHERE active=1 AND cgpa>=8) SELECT * FROM eligible ORDER BY student_id;",
+    "note": "A CTE names a statement-scoped result. It is not automatically a stored table."
+  },
+  {
+    "id": "Q092",
+    "day": 7,
+    "title": "Join a named aggregate",
+    "sql": "WITH paid AS (SELECT student_id,SUM(amount) AS total_paid FROM payments WHERE payment_status='success' GROUP BY student_id) SELECT s.student_id,COALESCE(p.total_paid,0) AS total_paid FROM students s LEFT JOIN paid p ON p.student_id=s.student_id ORDER BY s.student_id;",
+    "note": "Aggregate children to one row per student before joining to students."
+  },
+  {
+    "id": "Q093",
+    "day": 7,
+    "title": "Number a sorted class",
+    "sql": "SELECT student_id,cgpa,ROW_NUMBER() OVER(ORDER BY cgpa DESC,student_id) AS position_no FROM students ORDER BY position_no;",
+    "note": "ROW_NUMBER assigns distinct positions; the student ID resolves ties deterministically."
+  },
+  {
+    "id": "Q094",
+    "day": 7,
+    "title": "Compare rank and dense rank",
+    "sql": "SELECT student_id,cgpa,RANK() OVER(ORDER BY cgpa DESC) AS rank_no,DENSE_RANK() OVER(ORDER BY cgpa DESC) AS dense_rank_no FROM students ORDER BY cgpa DESC,student_id;",
+    "note": "RANK leaves gaps after ties; DENSE_RANK does not."
+  },
+  {
+    "id": "Q095",
+    "day": 7,
+    "title": "Rank within departments",
+    "sql": "SELECT student_id,department_id,cgpa,DENSE_RANK() OVER(PARTITION BY department_id ORDER BY cgpa DESC) AS dept_rank FROM students ORDER BY department_id,dept_rank,student_id;",
+    "note": "PARTITION BY resets the ranking within each department."
+  },
+  {
+    "id": "Q096",
+    "day": 7,
+    "title": "Select two students per department",
+    "sql": "WITH ranked AS (SELECT student_id,department_id,cgpa,ROW_NUMBER() OVER(PARTITION BY department_id ORDER BY cgpa DESC,student_id) AS rn FROM students) SELECT * FROM ranked WHERE rn<=2 ORDER BY department_id,rn;",
+    "note": "Filter a window result in an outer query. MySQL does not offer QUALIFY here."
+  },
+  {
+    "id": "Q097",
+    "day": 7,
+    "title": "Retain top-two distinct score ties",
+    "sql": "WITH ranked AS (SELECT student_id,department_id,cgpa,DENSE_RANK() OVER(PARTITION BY department_id ORDER BY cgpa DESC) AS dr FROM students) SELECT * FROM ranked WHERE dr<=2 ORDER BY department_id,dr,student_id;",
+    "note": "A dense-rank limit may return more than two students because ties remain."
+  },
+  {
+    "id": "Q098",
+    "day": 7,
+    "title": "Keep rows beside their department average",
+    "sql": "SELECT student_id,department_id,cgpa,ROUND(AVG(cgpa) OVER(PARTITION BY department_id),2) AS dept_average FROM students ORDER BY student_id;",
+    "note": "A window aggregate preserves individual rows, unlike GROUP BY."
+  },
+  {
+    "id": "Q099",
+    "day": 7,
+    "title": "Compute a running cash total",
+    "sql": "SELECT payment_id,paid_on,amount,SUM(amount) OVER(ORDER BY paid_on,payment_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_cash FROM payments WHERE payment_status='success' ORDER BY paid_on,payment_id;",
+    "note": "An explicit ROWS frame and unique ordering avoid peer-group surprises."
+  },
+  {
+    "id": "Q100",
+    "day": 7,
+    "title": "Compare each payment with its predecessor",
+    "sql": "SELECT payment_id,student_id,amount,LAG(amount) OVER(PARTITION BY student_id ORDER BY paid_on,payment_id) AS previous_amount FROM payments WHERE payment_status='success' ORDER BY student_id,paid_on,payment_id;",
+    "note": "The first row in each partition has no predecessor, so LAG returns NULL."
+  },
+  {
+    "id": "Q101",
+    "day": 7,
+    "title": "Read the next assessment score",
+    "sql": "SELECT student_id,course_id,attempt_no,score,LEAD(score) OVER(PARTITION BY student_id,course_id ORDER BY attempt_no) AS next_score FROM assessments ORDER BY student_id,course_id,attempt_no;",
+    "note": "LEAD looks ahead within the student-course partition."
+  },
+  {
+    "id": "Q102",
+    "day": 7,
+    "title": "Calculate fee share",
+    "sql": "SELECT course_id,fee,ROUND(100*fee/SUM(fee) OVER(),2) AS catalogue_fee_share FROM courses ORDER BY course_id;",
+    "note": "The denominator is the sum of catalogue prices, not revenue."
+  },
+  {
+    "id": "Q103",
+    "day": 7,
+    "title": "Build a small recursive sequence",
+    "sql": "WITH RECURSIVE numbers AS (SELECT 1 AS n UNION ALL SELECT n+1 FROM numbers WHERE n<10) SELECT n FROM numbers ORDER BY n;",
+    "note": "The termination predicate bounds recursion and prevents an unbounded sequence."
+  },
+  {
+    "id": "Q104",
+    "day": 7,
+    "title": "Divide students into quartiles",
+    "sql": "SELECT student_id,cgpa,NTILE(4) OVER(ORDER BY cgpa DESC,student_id) AS quartile FROM students ORDER BY quartile,cgpa DESC,student_id;",
+    "note": "NTILE balances row counts. Equal scores may land in different buckets."
+  },
+  {
+    "id": "Q105",
+    "day": 7,
+    "title": "Compare against the top departmental score",
+    "sql": "SELECT student_id,department_id,cgpa,FIRST_VALUE(cgpa) OVER(PARTITION BY department_id ORDER BY cgpa DESC,student_id) AS top_cgpa FROM students ORDER BY student_id;",
+    "note": "The ordering defines which value FIRST_VALUE sees first."
+  },
+  {
+    "id": "Q106",
+    "day": 8,
+    "title": "Select the latest mark with a window",
+    "sql": "WITH latest AS (SELECT a.*,ROW_NUMBER() OVER(PARTITION BY student_id,course_id ORDER BY attempt_no DESC) AS rn FROM assessments a) SELECT student_id,course_id,score FROM latest WHERE rn=1 ORDER BY student_id,course_id;",
+    "note": "Latest score can be NULL. The report must choose whether to exclude, flag, or impute it."
+  },
+  {
+    "id": "Q107",
+    "day": 8,
+    "title": "Calculate change between attempts",
+    "sql": "SELECT student_id,course_id,attempt_no,score,score-LAG(score) OVER(PARTITION BY student_id,course_id ORDER BY attempt_no) AS change_in_score FROM assessments ORDER BY student_id,course_id,attempt_no;",
+    "note": "Missing predecessor or missing score produces a NULL change, not an invented zero."
+  },
+  {
+    "id": "Q108",
+    "day": 8,
+    "title": "Use a three-row moving average",
+    "sql": "SELECT assessment_id,score,ROUND(AVG(score) OVER(ORDER BY assessment_id ROWS BETWEEN 2 PRECEDING AND CURRENT ROW),2) AS moving_average FROM assessments ORDER BY assessment_id;",
+    "note": "This is a three-attempt demonstration ordered by ID, not a three-day time window."
+  },
+  {
+    "id": "Q109",
+    "day": 8,
+    "title": "Compute cumulative course enrollments",
+    "sql": "SELECT enrollment_id,course_id,enrolled_on,COUNT(*) OVER(PARTITION BY course_id ORDER BY enrolled_on,enrollment_id ROWS UNBOUNDED PRECEDING) AS running_enrollments FROM enrollments ORDER BY course_id,enrolled_on,enrollment_id;",
+    "note": "The frame grows within each course and respects deterministic event order."
+  },
+  {
+    "id": "Q110",
+    "day": 8,
+    "title": "Find best marked score per student",
+    "sql": "SELECT s.student_id,MAX(a.score) AS best_score FROM students s LEFT JOIN assessments a ON a.student_id=s.student_id GROUP BY s.student_id ORDER BY s.student_id;",
+    "note": "An unassessed student remains with a NULL maximum."
+  },
+  {
+    "id": "Q111",
+    "day": 8,
+    "title": "Compare attempts with a pivot",
+    "sql": "SELECT student_id,course_id,MAX(CASE WHEN attempt_no=1 THEN score END) AS attempt_1,MAX(CASE WHEN attempt_no=2 THEN score END) AS attempt_2 FROM assessments GROUP BY student_id,course_id ORDER BY student_id,course_id;",
+    "note": "Conditional aggregation pivots the known two attempt labels into columns."
+  },
+  {
+    "id": "Q112",
+    "day": 8,
+    "title": "Show scored and unscored attempts per course",
+    "sql": "SELECT course_id,COUNT(*) AS total_attempts,COUNT(score) AS marked_attempts,SUM(score IS NULL) AS unmarked_attempts FROM assessments GROUP BY course_id ORDER BY course_id;",
+    "note": "In MySQL a Boolean expression can contribute 0 or 1 to SUM."
+  },
+  {
+    "id": "Q113",
+    "day": 8,
+    "title": "Calculate department support counts",
+    "sql": "SELECT department_id,SUM(cgpa<7) AS below_7,SUM(cgpa>=7 AND cgpa<8) AS from_7_to_below_8,SUM(cgpa>=8) AS at_least_8 FROM students GROUP BY department_id ORDER BY department_id;",
+    "note": "The bins are disjoint and cover all nonnull CGPAs."
+  },
+  {
+    "id": "Q114",
+    "day": 8,
+    "title": "Compute accepted-offer package averages",
+    "sql": "SELECT company_id,COUNT(*) AS accepted_offers,ROUND(AVG(package_lpa),2) AS average_lpa FROM placements WHERE offer_status='accepted' GROUP BY company_id ORDER BY company_id;",
+    "note": "The population is accepted offers. A student-level report would first define how to resolve multiple offers."
+  },
+  {
+    "id": "Q115",
+    "day": 8,
+    "title": "Find the highest offer ties per company",
+    "sql": "WITH ranked AS (SELECT p.*,DENSE_RANK() OVER(PARTITION BY company_id ORDER BY package_lpa DESC) AS rnk FROM placements p) SELECT company_id,student_id,package_lpa FROM ranked WHERE rnk=1 ORDER BY company_id,student_id;",
+    "note": "Ties remain and all offer states are included in this particular question."
+  },
+  {
+    "id": "Q116",
+    "day": 8,
+    "title": "Sum receipts by method and month",
+    "sql": "SELECT payment_method,DATE_FORMAT(paid_on,'%Y-%m') AS month,SUM(amount) AS collected FROM payments WHERE payment_status='success' GROUP BY payment_method,DATE_FORMAT(paid_on,'%Y-%m') ORDER BY month,payment_method;",
+    "note": "The output grain combines method and calendar month."
+  },
+  {
+    "id": "Q117",
+    "day": 8,
+    "title": "Create an eligibility reason",
+    "sql": "SELECT student_id,CASE WHEN active=0 THEN 'Inactive' WHEN cgpa<7 THEN 'CGPA below 7' ELSE 'Eligible for demo' END AS reason FROM students ORDER BY student_id;",
+    "note": "Branch priority gives inactive status precedence. The threshold is only a teaching rule."
+  },
+  {
+    "id": "Q118",
+    "day": 8,
+    "title": "Find assessed students with a missing mark",
+    "sql": "SELECT DISTINCT student_id FROM assessments WHERE score IS NULL ORDER BY student_id;",
+    "note": "A student appears once even when several attempts are unmarked."
+  },
+  {
+    "id": "Q119",
+    "day": 8,
+    "title": "Separate billing and cash in one report",
+    "sql": "WITH billed AS (SELECT e.student_id,SUM(c.fee) AS fee_total FROM enrollments e JOIN courses c ON c.course_id=e.course_id WHERE e.status<>'cancelled' GROUP BY e.student_id), paid AS (SELECT student_id,SUM(amount) AS paid_total FROM payments WHERE payment_status='success' GROUP BY student_id) SELECT s.student_id,COALESCE(b.fee_total,0) AS billed,COALESCE(p.paid_total,0) AS paid,COALESCE(b.fee_total,0)-COALESCE(p.paid_total,0) AS balance FROM students s LEFT JOIN billed b ON b.student_id=s.student_id LEFT JOIN paid p ON p.student_id=s.student_id ORDER BY s.student_id;",
+    "note": "Independent child aggregates prevent payment-by-enrollment multiplication. Negative balances indicate a credit under this simplified billing model."
+  },
+  {
+    "id": "Q120",
+    "day": 8,
+    "title": "Make a compact marked-course summary",
+    "sql": "SELECT course_id,GROUP_CONCAT(DISTINCT student_id ORDER BY student_id SEPARATOR ',') AS marked_student_ids FROM assessments WHERE score IS NOT NULL GROUP BY course_id ORDER BY course_id;",
+    "note": "GROUP_CONCAT output has a session length limit. Use rows rather than a giant string for application data."
+  },
+  {
+    "id": "Q121",
+    "day": 9,
+    "title": "Read the session SQL mode",
+    "sql": "SELECT @@SESSION.sql_mode AS sql_mode;",
+    "note": "ONLY_FULL_GROUP_BY and strict modes affect validity and error handling. Do not disable them to hide a bad query."
+  },
+  {
+    "id": "Q122",
+    "day": 9,
+    "title": "Read transaction settings",
+    "sql": "SELECT @@SESSION.autocommit AS autocommit,@@SESSION.transaction_isolation AS isolation_level;",
+    "note": "Connector settings can differ from command-line settings on another connection."
+  },
+  {
+    "id": "Q123",
+    "day": 9,
+    "title": "Describe student columns",
+    "sql": "SHOW COLUMNS FROM students;",
+    "note": "Metadata reveals actual nullability and types."
+  },
+  {
+    "id": "Q124",
+    "day": 9,
+    "title": "Read declared indexes",
+    "sql": "SHOW INDEX FROM enrollments;",
+    "note": "A unique constraint also requires an index. Avoid adding redundant indexes without checking metadata."
+  },
+  {
+    "id": "Q125",
+    "day": 9,
+    "title": "Inspect the exact student DDL",
+    "sql": "SHOW CREATE TABLE students;",
+    "note": "The server output is authoritative for stored definitions, constraints, and engine."
+  },
+  {
+    "id": "Q126",
+    "day": 9,
+    "title": "List classroom tables",
+    "sql": "SELECT table_name,table_type FROM information_schema.tables WHERE table_schema=DATABASE() ORDER BY table_name;",
+    "note": "Information_schema supports structured metadata inspection."
+  },
+  {
+    "id": "Q127",
+    "day": 9,
+    "title": "List foreign-key relationships",
+    "sql": "SELECT table_name,column_name,referenced_table_name,referenced_column_name FROM information_schema.key_column_usage WHERE table_schema=DATABASE() AND referenced_table_name IS NOT NULL ORDER BY table_name,ordinal_position;",
+    "note": "Foreign keys describe referential integrity, not an automatic join query."
+  },
+  {
+    "id": "Q128",
+    "day": 9,
+    "title": "Estimate a selective lookup",
+    "sql": "EXPLAIN SELECT student_id,student_name FROM students WHERE student_id=7;",
+    "note": "EXPLAIN describes the optimiser plan without returning the query result."
+  },
+  {
+    "id": "Q129",
+    "day": 9,
+    "title": "Explain a prefix search",
+    "sql": "EXPLAIN SELECT student_id FROM students WHERE student_name LIKE 'S%';",
+    "note": "An index must exist and be useful before a prefix predicate can benefit from it."
+  },
+  {
+    "id": "Q130",
+    "day": 9,
+    "title": "Explain an enrollment join",
+    "sql": "EXPLAIN SELECT s.student_id,e.course_id FROM students s JOIN enrollments e ON e.student_id=s.student_id WHERE s.student_id=5;",
+    "note": "Join planning depends on indexes, cardinality estimates, and the predicates."
+  },
+  {
+    "id": "Q131",
+    "day": 9,
+    "title": "Inspect a JSON plan",
+    "sql": "EXPLAIN FORMAT=JSON SELECT student_id FROM students WHERE cgpa>=8;",
+    "note": "JSON exposes plan details suitable for structured investigation."
+  },
+  {
+    "id": "Q132",
+    "day": 9,
+    "title": "Measure a read query plan",
+    "sql": "EXPLAIN ANALYZE SELECT student_id FROM students WHERE student_id=7;",
+    "note": "EXPLAIN ANALYZE actually executes the SELECT and reports timing and row counts. Timings vary by machine and cache."
+  },
+  {
+    "id": "Q133",
+    "day": 9,
+    "title": "Check transaction engine availability",
+    "sql": "SELECT engine,support,transactions FROM information_schema.engines WHERE engine='InnoDB';",
+    "note": "The course uses InnoDB for transactions and foreign keys."
+  },
+  {
+    "id": "Q134",
+    "day": 9,
+    "title": "Read the current account",
+    "sql": "SELECT CURRENT_USER() AS privilege_account,USER() AS connection_identity;",
+    "note": "The account used for privilege checks may differ from the supplied connection identity."
+  },
+  {
+    "id": "Q135",
+    "day": 9,
+    "title": "Inspect per-column character settings",
+    "sql": "SELECT column_name,data_type,collation_name FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='students' ORDER BY ordinal_position;",
+    "note": "Only character columns have collations. This lab uses utf8mb4 for text."
+  },
+  {
+    "id": "Q136",
+    "day": 10,
+    "title": "Produce a student-directory report",
+    "sql": "SELECT s.student_id,s.student_name,d.department_name,s.city,s.cgpa,s.active FROM students s JOIN departments d ON d.department_id=s.department_id ORDER BY s.student_id;",
+    "note": "This stable one-row-per-student result is suitable for CSV export."
+  },
+  {
+    "id": "Q137",
+    "day": 10,
+    "title": "Summarise the training dashboard",
+    "sql": "SELECT (SELECT COUNT(*) FROM students) AS students,(SELECT COUNT(*) FROM enrollments WHERE status<>'cancelled') AS noncancelled_enrollments,(SELECT COUNT(DISTINCT student_id) FROM placements WHERE offer_status='accepted') AS placed_students,(SELECT COALESCE(SUM(amount),0) FROM payments WHERE payment_status='success') AS cash_collected;",
+    "note": "Independent scalar aggregates avoid a many-to-many join of unrelated facts."
+  },
+  {
+    "id": "Q138",
+    "day": 10,
+    "title": "Compute department placement rates",
+    "sql": "SELECT d.department_id,d.department_name,COUNT(DISTINCT s.student_id) AS students,COUNT(DISTINCT CASE WHEN p.offer_status='accepted' THEN s.student_id END) AS placed,ROUND(100*COUNT(DISTINCT CASE WHEN p.offer_status='accepted' THEN s.student_id END)/NULLIF(COUNT(DISTINCT s.student_id),0),2) AS placement_pct FROM departments d LEFT JOIN students s ON s.department_id=d.department_id LEFT JOIN placements p ON p.student_id=s.student_id GROUP BY d.department_id,d.department_name ORDER BY d.department_id;",
+    "note": "Denominator: all students in each department. Empty departments have an undefined percentage, displayed as NULL."
+  },
+  {
+    "id": "Q139",
+    "day": 10,
+    "title": "Build the support shortlist",
+    "sql": "SELECT s.student_id,s.student_name,s.cgpa FROM students s WHERE s.active=1 AND s.cgpa<7 AND NOT EXISTS(SELECT 1 FROM placements p WHERE p.student_id=s.student_id AND p.offer_status='accepted') ORDER BY s.cgpa,s.student_id;",
+    "note": "This is an illustrative support rule, not a real placement policy."
+  },
+  {
+    "id": "Q140",
+    "day": 10,
+    "title": "Report marked latest-attempt averages",
+    "sql": "WITH latest AS (SELECT a.*,ROW_NUMBER() OVER(PARTITION BY student_id,course_id ORDER BY attempt_no DESC) AS rn FROM assessments a) SELECT course_id,COUNT(*) AS latest_attempts,COUNT(score) AS marked_latest,ROUND(AVG(score),2) AS average_latest FROM latest WHERE rn=1 GROUP BY course_id ORDER BY course_id;",
+    "note": "The latest-attempt population is explicit. Missing latest marks are not replaced with earlier scores."
+  },
+  {
+    "id": "Q141",
+    "day": 10,
+    "title": "Compare first and final marked results",
+    "sql": "WITH paired AS (SELECT student_id,course_id,MAX(CASE WHEN attempt_no=1 THEN score END) AS first_score,MAX(CASE WHEN attempt_no=2 THEN score END) AS second_score FROM assessments GROUP BY student_id,course_id) SELECT student_id,course_id,first_score,second_score,second_score-first_score AS improvement FROM paired WHERE first_score IS NOT NULL AND second_score IS NOT NULL ORDER BY improvement DESC,student_id,course_id;",
+    "note": "Only complete pairs support a measured change."
+  },
+  {
+    "id": "Q142",
+    "day": 10,
+    "title": "Summarise cash by student city",
+    "sql": "SELECT s.city,COUNT(DISTINCT s.student_id) AS paying_students,SUM(p.amount) AS cash_collected FROM payments p JOIN students s ON s.student_id=p.student_id WHERE p.payment_status='success' GROUP BY s.city ORDER BY cash_collected DESC,s.city;",
+    "note": "Paying-student count is distinct, while the amount sums every successful receipt."
+  },
+  {
+    "id": "Q143",
+    "day": 10,
+    "title": "Find active students with no course",
+    "sql": "SELECT s.student_id,s.student_name FROM students s WHERE s.active=1 AND NOT EXISTS(SELECT 1 FROM enrollments e WHERE e.student_id=s.student_id) ORDER BY s.student_id;",
+    "note": "No enrollment at all is different from no active enrollment."
+  },
+  {
+    "id": "Q144",
+    "day": 10,
+    "title": "Rank course demand",
+    "sql": "WITH demand AS (SELECT c.course_id,c.course_name,COUNT(e.enrollment_id) AS enrollments FROM courses c LEFT JOIN enrollments e ON e.course_id=c.course_id GROUP BY c.course_id,c.course_name) SELECT *,DENSE_RANK() OVER(ORDER BY enrollments DESC) AS demand_rank FROM demand ORDER BY demand_rank,course_id;",
+    "note": "This counts all enrollment states. Change the source predicate if the business question requires only active demand."
+  },
+  {
+    "id": "Q145",
+    "day": 10,
+    "title": "List accepted offers for export",
+    "sql": "SELECT s.student_id,s.student_name,c.company_name,p.package_lpa,p.offered_on FROM placements p JOIN students s ON s.student_id=p.student_id JOIN companies c ON c.company_id=p.company_id WHERE p.offer_status='accepted' ORDER BY s.student_id,p.placement_id;",
+    "note": "One row means one accepted offer, so a later student with two offers would occupy two rows."
+  },
+  {
+    "id": "Q146",
+    "day": 10,
+    "title": "Create a score quality report",
+    "sql": "SELECT COUNT(*) AS attempts,COUNT(score) AS marked,SUM(score IS NULL) AS missing,SUM(score<60) AS marked_below_60 FROM assessments;",
+    "note": "Missing scores do not count as marked failures."
+  },
+  {
+    "id": "Q147",
+    "day": 10,
+    "title": "Find people without successful payments",
+    "sql": "SELECT s.student_id,s.student_name FROM students s WHERE NOT EXISTS(SELECT 1 FROM payments p WHERE p.student_id=s.student_id AND p.payment_status='success') ORDER BY s.student_id;",
+    "note": "The result includes students with no receipts as well as students whose receipts all failed."
+  },
+  {
+    "id": "Q148",
+    "day": 10,
+    "title": "Reconcile enrollment totals",
+    "sql": "SELECT COUNT(*) AS enrollments,SUM(status='active') AS active,SUM(status='completed') AS completed,SUM(status='cancelled') AS cancelled FROM enrollments;",
+    "note": "The category counts should sum to the total because the CHECK constraint restricts the stored states."
+  },
+  {
+    "id": "Q149",
+    "day": 10,
+    "title": "Identify pending offers needing follow-up",
+    "sql": "SELECT p.placement_id,s.student_name,c.company_name,p.offered_on FROM placements p JOIN students s ON s.student_id=p.student_id JOIN companies c ON c.company_id=p.company_id WHERE p.offer_status='pending' ORDER BY p.offered_on,p.placement_id;",
+    "note": "The report orders the oldest pending offers first without inventing a response deadline."
+  },
+  {
+    "id": "Q150",
+    "day": 10,
+    "title": "Summarise coverage gaps",
+    "sql": "SELECT (SELECT COUNT(*) FROM departments d WHERE NOT EXISTS(SELECT 1 FROM students s WHERE s.department_id=d.department_id)) AS empty_departments,(SELECT COUNT(*) FROM courses c WHERE NOT EXISTS(SELECT 1 FROM enrollments e WHERE e.course_id=c.course_id)) AS unused_courses,(SELECT COUNT(*) FROM students s WHERE NOT EXISTS(SELECT 1 FROM enrollments e WHERE e.student_id=s.student_id)) AS unenrolled_students;",
+    "note": "These independent checks expose intended boundary cases in the synthetic dataset."
+  }
+]

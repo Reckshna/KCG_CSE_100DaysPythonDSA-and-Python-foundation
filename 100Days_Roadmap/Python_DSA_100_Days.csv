@@ -1,0 +1,101 @@
+Date,Problem Statement,URL
+21-12-2026,Find the largest number in the list,https://www.geeksforgeeks.org/problems/largest-element-in-array4009/1
+22-12-2026,Find the second largest number in the list,https://www.geeksforgeeks.org/problems/second-largest3735/1
+23-12-2026,Add Two Integers,https://leetcode.com/problems/add-two-integers/
+24-12-2026,Smallest Even Multiple,https://leetcode.com/problems/smallest-even-multiple/
+25-12-2026,Number of Steps to Reduce a Number to Zero,https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/
+26-12-2026,Fizz Buzz,https://leetcode.com/problems/fizz-buzz/
+27-12-2026,Subtract the Product and Sum of Digits of an Integer,https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer/
+28-12-2026,Count of Matches in Tournament,https://leetcode.com/problems/count-of-matches-in-tournament/
+29-12-2026,Palindrome Number,https://leetcode.com/problems/palindrome-number/
+30-12-2026,Power of Two,https://leetcode.com/problems/power-of-two/
+31-12-2026,Sqrt(x),https://leetcode.com/problems/sqrtx/
+01-01-2027,Plus One,https://leetcode.com/problems/plus-one/
+02-01-2027,Running Sum of 1d Array,https://leetcode.com/problems/running-sum-of-1d-array/
+03-01-2027,Richest Customer Wealth,https://leetcode.com/problems/richest-customer-wealth/
+04-01-2027,Shuffle the Array,https://leetcode.com/problems/shuffle-the-array/
+05-01-2027,Kids With the Greatest Number of Candies,https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/
+06-01-2027,Defanging an IP Address,https://leetcode.com/problems/defanging-an-ip-address/
+07-01-2027,Final Value of Variable After Performing Operations,https://leetcode.com/problems/final-value-of-variable-after-performing-operations/
+08-01-2027,Jewels and Stones,https://leetcode.com/problems/jewels-and-stones/
+09-01-2027,Roman to Integer,https://leetcode.com/problems/roman-to-integer/
+10-01-2027,Find Words Containing Character,https://leetcode.com/problems/find-words-containing-character/
+11-01-2027,Number of Good Pairs,https://leetcode.com/problems/number-of-good-pairs/
+12-01-2027,Two Sum,https://leetcode.com/problems/two-sum/
+13-01-2027,Contains Duplicate,https://leetcode.com/problems/contains-duplicate/
+14-01-2027,Valid Anagram,https://leetcode.com/problems/valid-anagram/
+15-01-2027,Majority Element,https://leetcode.com/problems/majority-element/
+16-01-2027,Single Number,https://leetcode.com/problems/single-number/
+17-01-2027,Missing Number,https://leetcode.com/problems/missing-number/
+18-01-2027,Intersection of Two Arrays,https://leetcode.com/problems/intersection-of-two-arrays/
+19-01-2027,Range Sum Query - Immutable,https://leetcode.com/problems/range-sum-query-immutable/
+20-01-2027,Find Pivot Index,https://leetcode.com/problems/find-pivot-index/
+21-01-2027,Subarray Sum Equals K,https://leetcode.com/problems/subarray-sum-equals-k/
+22-01-2027,Binary Search,https://leetcode.com/problems/binary-search/
+23-01-2027,Search Insert Position,https://leetcode.com/problems/search-insert-position/
+24-01-2027,First Bad Version,https://leetcode.com/problems/first-bad-version/
+25-01-2027,Merge Sorted Array,https://leetcode.com/problems/merge-sorted-array/
+26-01-2027,Move Zeroes,https://leetcode.com/problems/move-zeroes/
+27-01-2027,Valid Palindrome,https://leetcode.com/problems/valid-palindrome/
+28-01-2027,Squares of a Sorted Array,https://leetcode.com/problems/squares-of-a-sorted-array/
+29-01-2027,Best Time to Buy and Sell Stock,https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
+30-01-2027,Maximum Average Subarray I,https://leetcode.com/problems/maximum-average-subarray-i/
+31-01-2027,Longest Substring Without Repeating Characters,https://leetcode.com/problems/longest-substring-without-repeating-characters/
+01-02-2027,Reverse Linked List,https://leetcode.com/problems/reverse-linked-list/
+02-02-2027,Middle of the Linked List,https://leetcode.com/problems/middle-of-the-linked-list/
+03-02-2027,Merge Two Sorted Lists,https://leetcode.com/problems/merge-two-sorted-lists/
+04-02-2027,Linked List Cycle,https://leetcode.com/problems/linked-list-cycle/
+05-02-2027,Remove Linked List Elements,https://leetcode.com/problems/remove-linked-list-elements/
+06-02-2027,Valid Parentheses,https://leetcode.com/problems/valid-parentheses/
+07-02-2027,Implement Queue using Stacks,https://leetcode.com/problems/implement-queue-using-stacks/
+08-02-2027,Implement Stack using Queues,https://leetcode.com/problems/implement-stack-using-queues/
+09-02-2027,Min Stack,https://leetcode.com/problems/min-stack/
+10-02-2027,Daily Temperatures,https://leetcode.com/problems/daily-temperatures/
+11-02-2027,Fibonacci Number,https://leetcode.com/problems/fibonacci-number/
+12-02-2027,Subsets,https://leetcode.com/problems/subsets/
+13-02-2027,Permutations,https://leetcode.com/problems/permutations/
+14-02-2027,Maximum Depth of Binary Tree,https://leetcode.com/problems/maximum-depth-of-binary-tree/
+15-02-2027,Binary Tree Inorder Traversal,https://leetcode.com/problems/binary-tree-inorder-traversal/
+16-02-2027,Invert Binary Tree,https://leetcode.com/problems/invert-binary-tree/
+17-02-2027,Same Tree,https://leetcode.com/problems/same-tree/
+18-02-2027,Symmetric Tree,https://leetcode.com/problems/symmetric-tree/
+19-02-2027,Search in a Binary Search Tree,https://leetcode.com/problems/search-in-a-binary-search-tree/
+20-02-2027,Validate Binary Search Tree,https://leetcode.com/problems/validate-binary-search-tree/
+21-02-2027,Kth Largest Element in a Stream,https://leetcode.com/problems/kth-largest-element-in-a-stream/
+22-02-2027,Last Stone Weight,https://leetcode.com/problems/last-stone-weight/
+23-02-2027,Kth Largest Element in an Array,https://leetcode.com/problems/kth-largest-element-in-an-array/
+24-02-2027,Find if Path Exists in Graph,https://leetcode.com/problems/find-if-path-exists-in-graph/
+25-02-2027,Flood Fill,https://leetcode.com/problems/flood-fill/
+26-02-2027,Number of Islands,https://leetcode.com/problems/number-of-islands/
+27-02-2027,Clone Graph,https://leetcode.com/problems/clone-graph/
+28-02-2027,Course Schedule,https://leetcode.com/problems/course-schedule/
+01-03-2027,Course Schedule II,https://leetcode.com/problems/course-schedule-ii/
+02-03-2027,Rotting Oranges,https://leetcode.com/problems/rotting-oranges/
+03-03-2027,Assign Cookies,https://leetcode.com/problems/assign-cookies/
+04-03-2027,Lemonade Change,https://leetcode.com/problems/lemonade-change/
+05-03-2027,Maximum Subarray,https://leetcode.com/problems/maximum-subarray/
+06-03-2027,Climbing Stairs,https://leetcode.com/problems/climbing-stairs/
+07-03-2027,Min Cost Climbing Stairs,https://leetcode.com/problems/min-cost-climbing-stairs/
+08-03-2027,House Robber,https://leetcode.com/problems/house-robber/
+09-03-2027,Coin Change,https://leetcode.com/problems/coin-change/
+10-03-2027,Unique Paths,https://leetcode.com/problems/unique-paths/
+11-03-2027,Longest Common Subsequence,https://leetcode.com/problems/longest-common-subsequence/
+12-03-2027,Partition Equal Subset Sum,https://leetcode.com/problems/partition-equal-subset-sum/
+13-03-2027,Two Sum,https://leetcode.com/problems/two-sum/
+14-03-2027,Valid Anagram,https://leetcode.com/problems/valid-anagram/
+15-03-2027,Binary Search,https://leetcode.com/problems/binary-search/
+16-03-2027,Valid Parentheses,https://leetcode.com/problems/valid-parentheses/
+17-03-2027,Reverse Linked List,https://leetcode.com/problems/reverse-linked-list/
+18-03-2027,Maximum Depth of Binary Tree,https://leetcode.com/problems/maximum-depth-of-binary-tree/
+19-03-2027,Find if Path Exists in Graph,https://leetcode.com/problems/find-if-path-exists-in-graph/
+20-03-2027,Climbing Stairs,https://leetcode.com/problems/climbing-stairs/
+21-03-2027,House Robber,https://leetcode.com/problems/house-robber/
+22-03-2027,Coin Change,https://leetcode.com/problems/coin-change/
+23-03-2027,Contains Duplicate,https://leetcode.com/problems/contains-duplicate/
+24-03-2027,Range Sum Query - Immutable,https://leetcode.com/problems/range-sum-query-immutable/
+25-03-2027,Longest Substring Without Repeating Characters,https://leetcode.com/problems/longest-substring-without-repeating-characters/
+26-03-2027,Daily Temperatures,https://leetcode.com/problems/daily-temperatures/
+27-03-2027,Binary Tree Inorder Traversal,https://leetcode.com/problems/binary-tree-inorder-traversal/
+28-03-2027,Course Schedule,https://leetcode.com/problems/course-schedule/
+29-03-2027,Kth Largest Element in an Array,https://leetcode.com/problems/kth-largest-element-in-an-array/
+30-03-2027,Unique Paths,https://leetcode.com/problems/unique-paths/

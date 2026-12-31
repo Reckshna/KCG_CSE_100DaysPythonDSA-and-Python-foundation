@@ -1,0 +1,74 @@
+{
+  "server": "MySQL 8.4.13",
+  "query_statements_executed": 150,
+  "captured_select_results": 142,
+  "schema_and_seed": "passed",
+  "DML_rollback_lab": "passed",
+  "views_indexes_alter_lab": "passed",
+  "procedure_trigger_lab": "single-statement-body equivalents executed in MySQL init-file harness with explicit local definer",
+  "post_lab_core_counts": {
+    "notes": 0,
+    "students": 40,
+    "enrollments": 96
+  },
+  "connector_integration": "not run: environment blocks database sockets; runnable validation script supplied for local use",
+  "offline_notebooks": [
+    {
+      "file": "Day_01_Foundations_and_the_first_connection.ipynb",
+      "code_cells": 18,
+      "status": "passed"
+    },
+    {
+      "file": "Day_02_Conditions_loops_filtering_and_NULL.ipynb",
+      "code_cells": 18,
+      "status": "passed"
+    },
+    {
+      "file": "Day_03_Collections_functions_and_SQL_expressions.ipynb",
+      "code_cells": 18,
+      "status": "passed"
+    },
+    {
+      "file": "Day_04_Grouping_modules_and_exceptions.ipynb",
+      "code_cells": 18,
+      "status": "passed"
+    },
+    {
+      "file": "Day_05_Relationships_joins_and_row_transformations.ipynb",
+      "code_cells": 18,
+      "status": "passed"
+    },
+    {
+      "file": "Day_06_Subqueries_files_and_CSV_reports.ipynb",
+      "code_cells": 18,
+      "status": "passed"
+    },
+    {
+      "file": "Day_07_CTEs_window_functions_and_reusable_classes.ipynb",
+      "code_cells": 18,
+      "status": "passed"
+    },
+    {
+      "file": "Day_08_Transactions_writes_and_assessment_analytics.ipynb",
+      "code_cells": 18,
+      "status": "passed"
+    },
+    {
+      "file": "Day_09_Indexes_execution_plans_and_batch_processing.ipynb",
+      "code_cells": 18,
+      "status": "passed"
+    },
+    {
+      "file": "Day_10_Capstone.ipynb",
+      "code_cells": 18,
+      "status": "passed"
+    }
+  ],
+  "presentation": {
+    "slides": 43,
+    "package_and_layout": "passed",
+    "render_review": "all 43 slides inspected",
+    "editable": "native text, tables, and code",
+    "font": "Arial"
+  }
+}
